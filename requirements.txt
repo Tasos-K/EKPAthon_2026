@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+ollama
+argon2-cffi
+keyring
+cryptography
+filelock

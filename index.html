@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Verbloom — Συνοδοιπόρος Γλωσσικής Έκφρασης</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       ΠΡΟΑΙΡΕΤΙΚΗ ΜΠΑΡΑ ΠΡΟΕΠΙΣΚΟΠΗΣΗΣ (Εμφανίζεται μόνο σε Desktop)
+       Επιτρέπει άμεση εναλλαγή σε όλες τις οθόνες του GUI κατά την επεξεργασία.
+       Μπορείς να διαγράψεις όλο αυτό το block όποτε θελήσεις.
+       ========================================================================= -->
+
+
+  <!-- =========================================================================
+       ΚΕΝΤΡΙΚΟ ΠΛΑΙΣΙΟ ΕΦΑΡΜΟΓΗΣ (Mobile-first iOS διάταξη)
+       ========================================================================= -->
+  <div class="app-stage">
+    <div class="phone-shell" id="phone-shell">
+      <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
+
+      <!-- iOS Status Bar (Διακοσμητικό πλαίσιο κορυφής) -->
+      <header class="ios-statusbar" aria-hidden="true">
+        <span class="status-time">9:41</span>
+        <div class="dynamic-island"></div>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
+            <rect x="0" y="7" width="2.6" height="4" rx="0.8"/>
+            <rect x="4.2" y="5" width="2.6" height="6" rx="0.8"/>
+            <rect x="8.4" y="2.5" width="2.6" height="8.5" rx="0.8"/>
+            <rect x="12.6" y="0" width="2.6" height="11" rx="0.8"/>
+          </svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+            <rect x="0.75" y="0.75" width="19.5" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+            <rect x="2.5" y="2.5" width="15" height="7" rx="1.6" fill="currentColor"/>
+            <path d="M21.5 4.2V7.8C22.3 7.45 22.8 6.78 22.8 6C22.8 5.22 22.3 4.55 21.5 4.2Z" fill="currentColor" fill-opacity="0.45"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Περιοχή ARIA Live (για iOS Live Speech / VoiceOver / OS Text-to-Speech) & Μπάρα Μικροφώνου -->
+      <div id="a11y-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="a11y-active-bar" id="a11y-active-bar" aria-hidden="true">
+        <div class="a11y-bar-status">
+          <span class="a11y-pulse-dot" aria-hidden="true"></span>
+          <span class="a11y-caption" id="a11y-caption">Φωνητική πλοήγηση ενεργή</span>
+        </div>
+        <div class="a11y-bar-actions">
+          <button class="a11y-bar-btn" id="btn-a11y-mic" type="button" data-a11y-direct="true" aria-pressed="false" aria-label="Μικρόφωνο φωνητικών εντολών">
+            Μικρόφωνο
+          </button>
+          <button class="a11y-bar-btn" id="btn-a11y-read-now" type="button" data-a11y-direct="true" aria-label="Εκφώνηση σύνοψης οθόνης">
+            Σύνοψη
+          </button>
+        </div>
+      </div>
+
+      <!-- Περιοχή περιεχομένου οθονών -->
+      <main class="screen-viewport" id="main-content" aria-label="Κύριο περιεχόμενο" tabindex="-1">
+
+        <!-- ===================================================================
+             1. ΟΘΟΝΗ ΣΥΝΔΕΣΗΣ / ΛΟΓΑΡΙΑΣΜΟΥ (AUTH SCREEN)
+             Επιλογή ρόλου (Απλός Χρήστης / Λογοθεραπευτής), Email, Google & Apple.
+             =================================================================== -->
+        <section class="screen is-active" id="screen-auth" aria-label="Σύνδεση στον λογαριασμό">
+          <div class="auth-content">
+            <!-- Κουμπί άμεσης ενεργοποίησης φωνητικής πλοήγησης -->
+            <button
+              class="a11y-launch-btn"
+              id="btn-auth-a11y"
+              type="button"
+              data-a11y-direct="true"
+              aria-pressed="false"
+            >
+              <span class="a11y-launch-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <span>Φωνητική πλοήγηση</span>
+              </span>
+              <span class="a11y-state-pill" id="auth-a11y-pill">Ανενεργή</span>
+            </button>
+
+            <div class="brand-emblem" aria-hidden="true">
+              <div class="orb-glow"></div>
+              <img class="brand-mascot" src="/mascot.png" alt="" />
+            </div>
+
+            <div class="auth-heading">
+              <h1 class="app-title">Verbloom</h1>
+              <p class="app-subtitle">Σύντροφος σκέψης και γλωσσικής ενδυνάμωσης.</p>
+            </div>
+
+            <!-- Επιλογή ρόλου: Απλός Χρήστης ή Λογοθεραπευτής -->
+            <div class="role-selector" role="group" aria-label="Τύπος λογαριασμού">
+              <button class="role-card is-selected" type="button" data-role="user" aria-pressed="true">
+                <span class="role-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <span class="role-label">Απλός Χρήστης</span>
+              </button>
+
+              <button class="role-card" type="button" data-role="therapist" aria-pressed="false">
+                <span class="role-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                    <circle cx="20" cy="10" r="2"/>
+                  </svg>
+                </span>
+                <span class="role-label">Λογοθεραπευτής</span>
+              </button>
+            </div>
+
+            <!-- Οπτικός διακόπτης Σύνδεση / Νέος Λογαριασμός -->
+            <div class="segmented-control" role="group" aria-label="Επιλογή τρόπου πρόσβασης">
+              <button class="segmented-btn is-selected" type="button" data-auth-tab="login" aria-pressed="true">Σύνδεση</button>
+              <button class="segmented-btn" type="button" data-auth-tab="register" aria-pressed="false">Εγγραφή</button>
+            </div>
+
+            <!-- Φόρμα (Μόνο GUI) -->
+            <form class="auth-form" id="auth-form">
+              <label class="input-group">
+                <span class="input-label">Τοπικό όνομα χρήστη</span>
+                <input class="cream-input" id="auth-login-name" type="text" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" autocomplete="username" placeholder="π.χ. tasos" required />
+              </label>
+
+              <div class="input-group">
+                <label class="input-label" for="auth-password">Κωδικός πρόσβασης</label>
+                <div class="password-field-wrap">
+                  <input class="cream-input" id="auth-password" type="password" autocomplete="current-password" required />
+                  <button class="password-visibility-toggle" id="btn-toggle-password" type="button" aria-label="Εμφάνιση κωδικού πρόσβασης" aria-pressed="false" title="Εμφάνιση κωδικού πρόσβασης">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                      <path class="password-eye-slash" d="M3 3 21 21" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <label class="input-group" id="auth-display-name-group" hidden>
+                <span class="input-label">Όνομα εμφάνισης (προαιρετικό)</span>
+                <input class="cream-input" id="auth-display-name" type="text" maxlength="80" autocomplete="name" />
+              </label>
+
+              <button class="btn-primary btn-full" id="btn-auth-submit" type="submit">
+                <span>Είσοδος &amp; Εκκίνηση</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </form>
+            <p class="auth-status" id="auth-status" role="status" aria-live="polite" hidden></p>
+            <div class="auth-divider"><span>ή σύνδεση με</span></div>
+
+            <!-- Επιλογές Google & Apple -->
+            <div class="social-auth-row">
+              <button class="btn-secondary" id="btn-auth-google" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.77 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5 12 5z"/>
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09A7 7 0 0 1 5.49 12c0-.73.13-1.43.35-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.93l3.66-2.84z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                </svg>
+                <span>Google</span>
+              </button>
+
+              <button class="btn-secondary" id="btn-auth-apple" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                </svg>
+                <span>Apple</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             2. FULLSCREEN QUIZ (ΠΙΑΝΕΙ ΟΛΗ ΤΗΝ ΟΘΟΝΗ)
+             Εμφανίζεται μετά τη σύνδεση απλού χρήστη μέχρι να ολοκληρωθεί 1 φορά.
+             =================================================================== -->
+        <section class="screen screen-fullscreen" id="screen-quiz" aria-label="Αξιολόγηση">
+          <div class="quiz-shell">
+
+            <div class="quiz-header">
+              <button class="icon-circle-btn" id="btn-quiz-back" type="button" aria-label="Πίσω στη σύνδεση">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+
+              <div class="quiz-progress-wrap">
+                <div class="quiz-progress-meta">
+                  <span id="quiz-step-label">Ερώτηση 1 από 3</span>
+                  <span class="xp-pill">Οι επιλογές σου</span>
+                </div>
+                <div class="quiz-progress-track" id="quiz-progress" role="progressbar" aria-label="Πρόοδος αρχικών ερωτήσεων" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-valuetext="Ερώτηση 1 από 3">
+                  <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 33.3%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-body">
+              <span class="category-chip">Οι προτιμήσεις σου</span>
+              <h2 class="quiz-question" id="quiz-question" tabindex="-1"></h2>
+
+              <div class="quiz-hint-card">
+                <span class="hint-dot" aria-hidden="true"></span>
+                <p id="quiz-hint" role="status" aria-live="polite">Οι απαντήσεις ρυθμίζουν την εξάσκηση. Δεν αποτελούν αξιολόγηση ή διάγνωση.</p>
+              </div>
+
+              <div class="quiz-options" id="quiz-options" role="group" aria-label="Επιλογές ερώτησης"></div>
+            </div>
+
+            <div class="quiz-footer">
+              <p class="quiz-footnote">Μπορείς να αλλάξεις τις προτιμήσεις σου αργότερα από τις ρυθμίσεις.</p>
+              <button class="btn-primary btn-full" id="btn-quiz-finish" type="button">
+                <span>Επόμενη ερώτηση</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             3. ΑΡΧΙΚΗ ΟΘΟΝΗ MINIGAMES HUB (ΜΕΤΑ ΤΟ QUIZ)
+             Gamified επιλογές εξάσκησης, εκ των οποίων μία είναι το απλό Chatbot.
+             =================================================================== -->
+        <section class="screen" id="screen-hub" aria-label="Παιχνίδια">
+          <header class="hub-header">
+            <div class="hub-greeting">
+              <span class="hub-kicker">Καλησπέρα, Άλεξ</span>
+              <h2 class="hub-title">Επίλεξε άσκηση</h2>
+            </div>
+
+            <div class="header-actions">
+              <span class="streak-badge">✨ 0 πόντοι · 0 ολοκληρώσεις</span>
+              <button class="icon-circle-btn" id="btn-hub-settings" type="button" aria-label="Ρυθμίσεις">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="hub-scroll">
+            <!-- Κάρτα ημερήσιας προόδου -->
+            <div class="daily-goal-card">
+              <div class="daily-goal-top">
+                <span class="daily-goal-label">Τοπική εξάσκηση</span>
+                <span class="daily-goal-value">0 από 10 λεπτά</span>
+              </div>
+              <div class="quiz-progress-track" id="daily-goal-progress" role="progressbar" aria-label="Ημερήσιος στόχος εξάσκησης" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0" aria-valuetext="0 από 10 λεπτά">
+                <div class="quiz-progress-fill" id="daily-goal-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Προσωπικό Γράφημα Προόδου (Ο χρήστης βλέπει μόνο το δικό του) -->
+            <div
+              class="chart-card"
+              id="user-progress-card"
+              aria-label="Γράφημα προσωπικής προόδου"
+            >
+              <div class="chart-card-header">
+                <div>
+                  <span class="chart-eyebrow">Μόνο η δική σου πρόοδος</span>
+                  <h3 class="chart-title">Η Πρόοδός μου</h3>
+                </div>
+              <div class="chart-range-pills" role="group" aria-label="Χρονικό εύρος">
+                <button class="chart-pill is-selected" type="button" data-user-range="week" aria-pressed="true">Εβδομάδα</button>
+                <button class="chart-pill" type="button" data-user-range="month" aria-pressed="false">Μήνας</button>
+                </div>
+                <button class="chart-analysis-toggle" id="user-chart-analysis-toggle" type="button" aria-expanded="false" aria-controls="user-chart-analysis">Ανάλυση γραφήματος</button>
+              </div>
+
+              <div class="chart-metric-row">
+                <span class="chart-big-value" id="user-chart-score">0 πόντοι</span>
+                <span class="chart-delta-pill">0 μηνύματα · 7 ημέρες</span>
+              </div>
+
+              <svg class="line-chart-svg" viewBox="0 0 300 105" aria-hidden="true">
+                <defs>
+                  <linearGradient id="userCreamGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7db12e" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#7db12e" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Οδηγοί -->
+                <line class="chart-grid-line" x1="12" y1="20" x2="288" y2="20"/>
+                <line class="chart-grid-line" x1="12" y1="50" x2="288" y2="50"/>
+                <line class="chart-grid-line" x1="12" y1="80" x2="288" y2="80"/>
+                <!-- Περιοχή & Γραμμή -->
+                <path id="user-chart-area" class="chart-area-fill" d="M 16 74 C 46 70, 56 62, 61 62 C 85 62, 92 68, 106 58 C 125 46, 136 48, 151 44 C 170 39, 182 31, 196 34 C 215 38, 226 24, 241 22 C 260 20, 272 16, 284 15 L 284 88 L 16 88 Z" fill="url(#userCreamGrad)"/>
+                <path id="user-chart-line" class="chart-line-stroke" d="M 16 74 C 46 70, 56 62, 61 62 C 85 62, 92 68, 106 58 C 125 46, 136 48, 151 44 C 170 39, 182 31, 196 34 C 215 38, 226 24, 241 22 C 260 20, 272 16, 284 15"/>
+                <!-- Σημεία -->
+                <g id="user-chart-dots" class="chart-dots">
+                  <circle cx="16" cy="74" r="3.2"/>
+                  <circle cx="61" cy="62" r="3.2"/>
+                  <circle cx="106" cy="58" r="3.2"/>
+                  <circle cx="151" cy="44" r="3.2"/>
+                  <circle cx="196" cy="34" r="3.2"/>
+                  <circle cx="241" cy="22" r="3.2"/>
+                  <circle cx="284" cy="15" r="4.2" class="is-latest"/>
+                </g>
+              </svg>
+
+              <div class="chart-axis-labels" id="user-chart-labels">
+                <span>Δευ</span><span>Τρί</span><span>Τετ</span><span>Πέμ</span><span>Παρ</span><span>Σάβ</span><span>Κυρ</span>
+              </div>
+
+              <div class="chart-skills-row">
+                <span class="skill-chip">Συνομιλίες <strong>0</strong></span>
+                <span class="skill-chip">Ολοκληρώσεις <strong>0</strong></span>
+              </div>
+
+              <p class="chart-analysis-note" id="user-chart-analysis" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <section class="game-assignment-notice" id="game-assignment-notice" aria-labelledby="game-assignment-title" hidden>
+              <div class="assignment-heading"><div><h3 id="game-assignment-title">Προτεινόμενα παιχνίδια</h3><p>Ασκήσεις που σου ανέθεσε ο/η λογοθεραπευτής/τριά σου.</p></div><span class="assignment-notice-icon" aria-hidden="true">✦</span></div>
+              <div class="assignment-list" id="game-assignment-items" aria-live="polite"></div>
+              <p class="assignment-feedback" id="game-assignment-feedback" role="status" hidden></p>
+            </section>
+
+            <h3 class="hub-section-title">Παιχνίδια</h3>
+
+            <!-- Παιχνίδια φωνητικής εξάσκησης -->
+            <div class="minigames-stack">
+              <button class="minigame-row-card" type="button" data-game-id="forbidden"><span class="mg-icon mg-warm">💬</span><div class="mg-row-body"><span class="mg-title">Πες το αλλιώς</span><span class="mg-sub">Περιέγραψε έναν στόχο με διαφορετικές λέξεις.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="journalist"><span class="mg-icon mg-sage">📰</span><div class="mg-row-body"><span class="mg-title">Ο Δημοσιογράφος</span><span class="mg-sub">Φτιάξε ρεπορτάζ: ποιος, πού, πότε, τι και πώς.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="grammar" hidden><span class="mg-icon mg-warm">🧩</span><div class="mg-row-body"><span class="mg-title">Σύντροφος Γραμματικής</span><span class="mg-sub">Οργάνωσε και πες ολοκληρωμένες προτάσεις.</span></div><span class="mg-tag">Προνομιακός · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="thinking"><span class="mg-icon mg-espresso">💭</span><div class="mg-row-body"><span class="mg-title">Σύντροφος Σκέψης</span><span class="mg-sub">Διευκρίνισε μια σκέψη με μικρά βήματα.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="emotion"><span class="mg-icon mg-sage">🏝️</span><div class="mg-row-body"><span class="mg-title">Νησί Συναισθημάτων</span><span class="mg-sub">Ανακάλυψε λέξεις για συναισθήματα.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="defend"><span class="mg-icon mg-warm">⚖️</span><div class="mg-row-body"><span class="mg-title">Υπερασπίσου την Ιδέα σου</span><span class="mg-sub">Διάλεξε θέση, αιτιολόγησε και δώσε παράδειγμα.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+              <button class="minigame-row-card" type="button" data-game-id="daily"><span class="mg-icon mg-espresso">🏙️</span><div class="mg-row-body"><span class="mg-title">Καθημερινές Συνομιλίες</span><span class="mg-sub">Εξασκήσου σε καθημερινές συνομιλίες.</span></div><span class="mg-tag">Φωνή · 5 επίπεδα</span></button>
+            </div>
+            <section class="game-meta-card" aria-labelledby="game-progress-title">
+              <div class="game-meta-heading"><img src="/mascot.png" alt=""/><div><h3 id="game-progress-title">Η πρόοδός σου</h3><p id="games-xp-summary">Φόρτωση προόδου…</p></div></div>
+              <div id="games-badges" class="game-badges" aria-live="polite"></div>
+              <h4>Συλλογή Verbloom</h4><div id="games-cosmetics" class="game-cosmetics"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-game" aria-label="Φωνητικό παιχνίδι">
+          <header class="subpage-header game-header">
+            <button class="icon-circle-btn" id="btn-game-back" type="button" aria-label="Επιστροφή στα παιχνίδια">‹</button>
+            <div><h2 class="subpage-title" id="game-title">Παιχνίδι</h2><span id="game-level-label" class="game-level-label"></span></div>
+            <span class="game-mascot-wrap"><img src="/mascot.png" alt="Η μασκότ Verbloom σε συνοδεύει" class="game-mascot" /><span id="game-mascot-accessory" aria-hidden="true"></span></span>
+          </header>
+          <div class="mg-scroll-body game-body">
+            <div class="game-level-track" id="game-level-track" aria-label="Επίπεδα"></div>
+            <div class="game-task-card" id="game-task-card"></div>
+            <div class="game-stage-progress" id="game-stage-progress"></div>
+            <div class="game-feedback" id="game-feedback" aria-live="polite"></div>
+          </div>
+          <footer class="game-controls">
+            <div class="game-transcript" id="game-transcript" lang="el" spellcheck="true" role="status" aria-label="Απομαγνητοφώνηση απάντησης" aria-live="polite" aria-describedby="game-transcript-help" data-placeholder="Πάτησε το μικρόφωνο ή επίλεξε πληκτρολόγηση."></div>
+            <span class="sr-only" id="game-transcript-help">Απομαγνητοφώνηση της φωνής σου. Επίλεξε «Επεξεργασία» για να διορθώσεις ή να πληκτρολογήσεις την απάντηση.</span>
+            <div class="game-correction" id="game-correction" hidden aria-live="polite">
+              <p>Αρχική απομαγνητοφώνηση: <span id="game-correction-raw"></span></p>
+              <p>Πρόταση διόρθωσης: <span id="game-correction-suggested"></span></p>
+              <div><button id="game-use-correction" type="button">Χρήση πρότασης</button><button id="game-keep-original" type="button">Κράτα αρχικό</button></div>
+            </div>
+            <div class="game-action-row">
+              <button class="game-mic-btn" id="game-mic" type="button" aria-pressed="false">🎙️ Μικρόφωνο</button>
+              <button class="game-text-toggle" id="game-text-toggle" type="button">✏️ Επεξεργασία</button>
+              <button class="game-submit-btn" id="game-submit" type="button" disabled>Έλεγχος απάντησης</button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ===================================================================
+             4. ΚΥΡΙΟ CHATBOT INTERFACE
+             Περιλαμβάνει: Επιστροφή στο Hub, Ρυθμίσεις, Μηνύματα με κείμενο +
+             διαδραστικά "κουτάκια" επιλογής, και Composer με Φωνητική επαφή.
+             =================================================================== -->
+        <section class="screen" id="screen-chat" aria-label="Διάλογος με τον σύντροφο">
+
+          <header class="chat-header">
+            <div class="companion-identity">
+            <button class="icon-circle-btn" id="btn-chat-back" type="button" aria-label="Πίσω στα παιχνίδια">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+
+              <div class="companion-avatar" aria-hidden="true">
+                <div class="avatar-ring"></div>
+                <img class="companion-mascot-icon" src="/mascot.png" alt="" />
+              </div>
+              <div class="companion-meta">
+                <h2 class="companion-name">Verbloom</h2>
+                <div class="companion-badges">
+                  <span class="streak-badge">● Τοπική ΤΝ</span>
+                  <span class="level-badge" id="chat-level-badge">Επίπεδο 1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <button class="icon-circle-btn" id="btn-open-settings" type="button" aria-label="Ρυθμίσεις">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="chat-thread" id="chat-thread"></div>
+          <template id="chat-topic-gate-template">
+            <article class="msg-row msg-bot chat-topic-gate" id="chat-topic-gate">
+              <div class="msg-bubble bot-bubble"><p>Διάλεξε πρώτα τι θέλεις να εξασκήσεις. Έπειτα θα ανοίξει η φωνητική και γραπτή συνομιλία.</p></div>
+              <div class="choice-boxes-grid chat-topic-choices" aria-label="Θέματα συνομιλίας">
+                <button class="choice-box" type="button" data-chat-topic="rewrite_idea"><span class="choice-box-icon" aria-hidden="true">✦</span><span class="choice-box-title">Αναδιατύπωση ιδέας</span><span class="choice-box-sub">Πες την ίδια σκέψη πιο καθαρά</span></button>
+                <button class="choice-box" type="button" data-chat-topic="argument"><span class="choice-box-icon" aria-hidden="true">◈</span><span class="choice-box-title">Δομή επιχειρήματος</span><span class="choice-box-sub">Θέση, λόγος και παράδειγμα</span></button>
+                <button class="choice-box" type="button" data-chat-topic="language_challenge"><span class="choice-box-icon" aria-hidden="true">★</span><span class="choice-box-title">Γλωσσική πρόκληση</span><span class="choice-box-sub">Λεξιλόγιο και καθαρές προτάσεις</span></button>
+                <button class="choice-box" type="button" data-chat-topic="storytelling"><span class="choice-box-icon" aria-hidden="true">◎</span><span class="choice-box-title">Αφήγηση εμπειρίας</span><span class="choice-box-sub">Οργάνωσε ένα γεγονός με σειρά</span></button>
+              </div>
+            </article>
+          </template>
+
+          <footer class="chat-composer" id="chat-composer" hidden>
+            <span class="chat-topic-chip" id="chat-topic-chip" aria-live="polite"></span>
+            <div class="composer-pill">
+              <label class="sr-only" for="chat-message-input">Μήνυμα προς τον σύντροφο</label>
+              <input
+                class="composer-input"
+                id="chat-message-input"
+                type="text"
+                lang="el"
+                spellcheck="true"
+                placeholder="Γράψε εδώ ή πάτησε ένα κουτάκι..."
+                autocomplete="off"
+              />
+
+              <button class="voice-trigger-btn" id="btn-open-voice" type="button" aria-label="Φωνητική επαφή">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </button>
+
+              <button class="send-btn" type="button" aria-label="Αποστολή">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+              </button>
+            </div>
+            <div class="speech-correction-note" id="chat-speech-correction" hidden aria-live="polite">
+              <span id="chat-speech-correction-text"></span>
+              <button id="btn-chat-use-raw" type="button" hidden>Κράτα αρχικό</button>
+              <button id="btn-chat-use-correction" type="button" hidden>Χρήση πρότασης</button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ===================================================================
+             5. ΞΕΧΩΡΙΣΤΗ ΟΘΟΝΗ ΛΟΓΟΘΕΡΑΠΕΥΤΗ (THERAPIST DASHBOARD)
+             Εμφανίζεται όταν ο χρήστης συνδέεται ως Λογοθεραπευτής.
+             =================================================================== -->
+        <section class="screen" id="screen-therapist" aria-label="Πίνακας Λογοθεραπευτή">
+          <header class="hub-header">
+            <div class="hub-greeting">
+              <span class="hub-kicker">Τοπική ΤΝ · Τοπικά δεδομένα</span>
+              <h2 class="hub-title">Δραστηριότητες &amp; Πρόοδος</h2>
+            </div>
+
+            <div class="header-actions">
+              <button class="icon-circle-btn" id="btn-therapist-settings" type="button" aria-label="Ρυθμίσεις">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="therapist-scroll">
+            <!-- Συνοπτικά στατιστικά -->
+            <div class="therapist-stats-row">
+              <div class="stat-mini-card">
+                <span class="stat-num">0</span>
+                <span class="stat-lbl">Μηνύματα</span>
+              </div>
+              <div class="stat-mini-card">
+                <span class="stat-num">0</span>
+                <span class="stat-lbl">πόντοι</span>
+              </div>
+              <div class="stat-mini-card">
+                <span class="stat-num">0</span>
+                <span class="stat-lbl">Ολοκληρώσεις</span>
+              </div>
+            </div>
+
+            <section class="therapist-assignment-panel" aria-labelledby="therapist-assignment-title">
+              <div class="assignment-heading"><div><h3 id="therapist-assignment-title">Ανάθεση παιχνιδιών</h3><p>Επίλεξε πελάτη και επίπεδο για την επόμενη εξάσκηση.</p></div><span class="assignment-notice-icon" aria-hidden="true">🎯</span></div>
+              <div class="assignment-form">
+                <label>Πελάτης<select id="therapist-assignment-client" required><option value="">Φόρτωση πελατών…</option></select></label>
+                <label>Παιχνίδι<select id="therapist-assignment-game"><option value="forbidden_word">💬 Πες το αλλιώς</option><option value="journalist">📰 Ο Δημοσιογράφος</option><option value="grammar_companion">🧩 Σύντροφος Γραμματικής</option><option value="thinking_companion">💭 Σύντροφος Σκέψης</option><option value="emotion_island">🏝️ Νησί Συναισθημάτων</option><option value="defend_your_idea">⚖️ Υπερασπίσου την Ιδέα σου</option><option value="daily_life_simulator">🏙️ Καθημερινές Συνομιλίες</option></select></label>
+                <label>Επίπεδο<select id="therapist-assignment-level"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+                <button class="assignment-submit" id="btn-therapist-create-assignment" type="button">Ανάθεση</button>
+              </div>
+              <p class="assignment-feedback" id="therapist-assignment-feedback" role="status" hidden></p>
+              <h4 class="assignment-subheading">Πρόσφατες αναθέσεις</h4>
+              <div class="assignment-list" id="therapist-assignment-items" aria-live="polite"><p class="assignment-empty">Φόρτωση αναθέσεων…</p></div>
+            </section>
+
+            <!-- Γράφημα Προόδου Πελατών (Επισκόπηση Λογοθεραπευτή) -->
+            <div
+              class="chart-card"
+              id="therapist-overview-chart"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-label="Γράφημα δραστηριοτήτων τοπικής ΤΝ. Πάτησε ή πες ανάλυσε το γράφημα για λεπτομέρειες."
+            >
+              <div class="chart-card-header">
+                <div>
+                  <span class="chart-eyebrow">Τοπική εικόνα</span>
+                  <h3 class="chart-title">Πρόοδος δραστηριοτήτων</h3>
+                </div>
+                  <span class="chart-delta-pill">Σύνολο τοπικής δραστηριότητας</span>
+              </div>
+
+              <div class="bar-chart-rows" aria-hidden="true">
+                <div class="bar-chart-row">
+                  <span class="bar-name">Συνομιλία</span>
+                  <div class="bar-track"><div class="bar-fill bar-sage" style="width: 0%;"></div></div>
+                  <span class="bar-val">0/0</span>
+                </div>
+                <div class="bar-chart-row">
+                  <span class="bar-name">Πες το αλλιώς</span>
+                  <div class="bar-track"><div class="bar-fill bar-warm" style="width: 0%;"></div></div>
+                  <span class="bar-val">0/0</span>
+                </div>
+                <div class="bar-chart-row">
+                  <span class="bar-name">Επιχείρημα</span>
+                  <div class="bar-track"><div class="bar-fill bar-sage" style="width: 0%;"></div></div>
+                  <span class="bar-val">0/0</span>
+                </div>
+                <div class="bar-chart-row">
+                  <span class="bar-name">Προσομοιωτής</span>
+                  <div class="bar-track"><div class="bar-fill bar-warm" style="width: 0%;"></div></div>
+                  <span class="bar-val">0/0</span>
+                </div>
+              </div>
+
+              <p class="chart-analysis-note" id="therapist-chart-analysis" hidden></p>
+            </div>
+
+            <!-- Αναζήτηση & φίλτρα τοπικών AI δραστηριοτήτων -->
+            <div class="therapist-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input class="therapist-search-input" type="search" placeholder="Αναζήτηση δραστηριότητας..." aria-label="Αναζήτηση δραστηριότητας" />
+            </div>
+
+              <div class="filter-pills-row" role="group" aria-label="Φίλτρα δραστηριοτήτων">
+                <button class="filter-pill is-selected" type="button" aria-pressed="true">Όλες</button>
+                <button class="filter-pill" type="button" aria-pressed="false">Σε εξέλιξη</button>
+                <button class="filter-pill" type="button" aria-pressed="false">Ολοκληρωμένες</button>
+            </div>
+
+            <!-- Οι πραγματικές συνεδρίες local AI εμφανίζονται εδώ από το backend. -->
+            <div class="patients-list">
+              <article class="patient-card is-expanded">
+                <button class="patient-summary-btn" type="button">
+                  <div class="patient-avatar">ΜΠ</div>
+                  <div class="patient-info">
+                    <div class="patient-top-line">
+                      <span class="patient-name">Μαρία Παπαδάκη</span>
+                      <span class="patient-status status-good">88%</span>
+                    </div>
+                    <span class="patient-focus">Προφορικός λόγος · Επίπεδο 5</span>
+                    <div class="patient-bar">
+                      <div class="patient-bar-fill" style="width: 88%;"></div>
+                    </div>
+                  </div>
+                </button>
+                <div class="patient-details">
+                  <div class="patient-mini-chart" role="button" tabindex="0" aria-expanded="false" aria-label="Γράφημα πορείας 4 εβδομάδων για Μαρία Παπαδάκη. Πάτησε για ανάλυση.">
+                    <div class="patient-mini-chart-head">
+                      <span>Πορεία 4 εβδομάδων</span>
+                      <strong class="delta-good">+16%</strong>
+                    </div>
+                    <svg class="mini-spark-svg" viewBox="0 0 260 56" aria-hidden="true">
+                      <line class="chart-grid-line" x1="8" y1="14" x2="252" y2="14"/>
+                      <line class="chart-grid-line" x1="8" y1="38" x2="252" y2="38"/>
+                      <path class="chart-line-stroke" d="M 14 44 C 55 40, 75 34, 96 32 C 135 28, 155 24, 178 20 C 210 15, 228 13, 246 10"/>
+                      <g class="chart-dots">
+                        <circle cx="14" cy="44" r="3"/>
+                        <circle cx="96" cy="32" r="3"/>
+                        <circle cx="178" cy="20" r="3"/>
+                        <circle cx="246" cy="10" r="3.8" class="is-latest"/>
+                      </g>
+                    </svg>
+                    <div class="mini-chart-labels">
+                      <span>Εβδ 1</span><span>Εβδ 2</span><span>Εβδ 3</span><span>Εβδ 4</span>
+                    </div>
+                    <p class="chart-analysis-note" hidden></p>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Τελευταία δραστηριότητα</span>
+                    <strong>Σήμερα · Ρυθμός Ομιλίας</strong>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Στόχος εβδομάδας</span>
+                    <strong>Καθαρή δομή προτάσεων</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="patient-card">
+                <button class="patient-summary-btn" type="button">
+                  <div class="patient-avatar avatar-warm">ΓΔ</div>
+                  <div class="patient-info">
+                    <div class="patient-top-line">
+                      <span class="patient-name">Γιώργος Δημητρίου</span>
+                      <span class="patient-status status-warn">62%</span>
+                    </div>
+                    <span class="patient-focus">Αναδιατύπωση · Επίπεδο 3</span>
+                    <div class="patient-bar">
+                      <div class="patient-bar-fill" style="width: 62%;"></div>
+                    </div>
+                  </div>
+                </button>
+                <div class="patient-details">
+                  <div class="patient-mini-chart" role="button" tabindex="0" aria-expanded="false" aria-label="Γράφημα πορείας 4 εβδομάδων για Γιώργο Δημητρίου. Πάτησε για ανάλυση.">
+                    <div class="patient-mini-chart-head">
+                      <span>Πορεία 4 εβδομάδων</span>
+                      <strong class="delta-warm">+8%</strong>
+                    </div>
+                    <svg class="mini-spark-svg" viewBox="0 0 260 56" aria-hidden="true">
+                      <line class="chart-grid-line" x1="8" y1="14" x2="252" y2="14"/>
+                      <line class="chart-grid-line" x1="8" y1="38" x2="252" y2="38"/>
+                      <path class="chart-line-stroke" d="M 14 45 C 55 44, 75 40, 96 38 C 135 35, 155 37, 178 31 C 210 26, 228 24, 246 22"/>
+                      <g class="chart-dots">
+                        <circle cx="14" cy="45" r="3"/>
+                        <circle cx="96" cy="38" r="3"/>
+                        <circle cx="178" cy="31" r="3"/>
+                        <circle cx="246" cy="22" r="3.8" class="is-latest"/>
+                      </g>
+                    </svg>
+                    <div class="mini-chart-labels">
+                      <span>Εβδ 1</span><span>Εβδ 2</span><span>Εβδ 3</span><span>Εβδ 4</span>
+                    </div>
+                    <p class="chart-analysis-note" hidden></p>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Τελευταία δραστηριότητα</span>
+                    <strong>Χθες · Συνομιλία (Φωνή)</strong>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Στόχος εβδομάδας</span>
+                    <strong>Ακρίβεια λεξιλογίου</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="patient-card">
+                <button class="patient-summary-btn" type="button">
+                  <div class="patient-avatar avatar-sage">ΣΛ</div>
+                  <div class="patient-info">
+                    <div class="patient-top-line">
+                      <span class="patient-name">Σοφία Λαμπροπούλου</span>
+                      <span class="patient-status status-good">94%</span>
+                    </div>
+                    <span class="patient-focus">Δομή σκέψης · Επίπεδο 6</span>
+                    <div class="patient-bar">
+                      <div class="patient-bar-fill" style="width: 94%;"></div>
+                    </div>
+                  </div>
+                </button>
+                <div class="patient-details">
+                  <div class="patient-mini-chart" role="button" tabindex="0" aria-expanded="false" aria-label="Γράφημα πορείας 4 εβδομάδων για Σοφία Λαμπροπούλου. Πάτησε για ανάλυση.">
+                    <div class="patient-mini-chart-head">
+                      <span>Πορεία 4 εβδομάδων</span>
+                      <strong class="delta-good">+21%</strong>
+                    </div>
+                    <svg class="mini-spark-svg" viewBox="0 0 260 56" aria-hidden="true">
+                      <line class="chart-grid-line" x1="8" y1="14" x2="252" y2="14"/>
+                      <line class="chart-grid-line" x1="8" y1="38" x2="252" y2="38"/>
+                      <path class="chart-line-stroke" d="M 14 42 C 55 36, 75 28, 96 24 C 135 19, 155 15, 178 13 C 210 11, 228 9, 246 8"/>
+                      <g class="chart-dots">
+                        <circle cx="14" cy="42" r="3"/>
+                        <circle cx="96" cy="24" r="3"/>
+                        <circle cx="178" cy="13" r="3"/>
+                        <circle cx="246" cy="8" r="3.8" class="is-latest"/>
+                      </g>
+                    </svg>
+                    <div class="mini-chart-labels">
+                      <span>Εβδ 1</span><span>Εβδ 2</span><span>Εβδ 3</span><span>Εβδ 4</span>
+                    </div>
+                    <p class="chart-analysis-note" hidden></p>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Τελευταία δραστηριότητα</span>
+                    <strong>Πριν 2 ώρες · Γέφυρα Σκέψης</strong>
+                  </div>
+                  <div class="patient-detail-row">
+                    <span>Στόχος εβδομάδας</span>
+                    <strong>Ολοκληρωμένη αρχική αξιολόγηση</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             6. OVERLAY ΦΩΝΗΤΙΚΗΣ ΕΠΑΦΗΣ (VOICE MODE GUI)
+             Το δεξί κουμπί ενεργοποιεί / απενεργοποιεί τους υπότιτλους.
+             =================================================================== -->
+        <section class="overlay-layer overlay-voice" id="overlay-voice" role="dialog" aria-modal="true" aria-labelledby="voice-dialog-title" aria-hidden="true" inert>
+          <div class="voice-topbar">
+            <span class="voice-status-chip" id="voice-dialog-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              Φωνητική Επαφή
+            </span>
+            <button class="icon-circle-btn" id="btn-close-voice-top" type="button" aria-label="Κλείσιμο φωνητικής επαφής">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="voice-center">
+            <div class="voice-orb-container" aria-hidden="true">
+              <div class="voice-halo"></div>
+              <div class="voice-orb">
+                <div class="waveform">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="voice-prompt-state">Ακούω...</p>
+
+            <!-- Περιοχή Υποτίτλων (Εμφανίζεται/κρύβεται από το κουμπί Υπότιτλοι) -->
+            <div class="voice-subtitles-box" id="voice-subtitles-box">
+              <p class="voice-transcript-preview">
+                «Θα ξεκινήσω λέγοντας ποιο πρόβλημα λύνει αυτή η πρόταση...»
+              </p>
+            </div>
+          </div>
+
+          <div class="voice-controls">
+            <button class="voice-control-btn" id="btn-voice-mute" type="button" aria-pressed="false" aria-label="Σίγαση μικροφώνου">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="2" x2="22" y2="22"/>
+                <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/>
+                <path d="M5 10v2a7 7 0 0 0 12 5"/>
+                <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>
+                <path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span>Σίγαση</span>
+            </button>
+
+            <button class="voice-end-btn" id="btn-close-voice" type="button" aria-label="Τερματισμός φωνητικής επαφής">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Κουμπί Υπότιτλων (CC) -->
+            <button class="voice-control-btn is-active" id="btn-toggle-subtitles" type="button" aria-pressed="true" aria-label="Ενεργοποίηση ή απενεργοποίηση υποτίτλων">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/>
+              </svg>
+              <span>Υπότιτλοι</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             7. OVERLAY ΡΥΘΜΙΣΕΩΝ (APPLE-STYLE BOTTOM SHEET + ΥΠΟ-ΣΕΛΙΔΑ ΧΡΗΣΤΗ)
+             =================================================================== -->
+        <section class="overlay-layer overlay-settings" id="overlay-settings" aria-label="Ρυθμίσεις" aria-hidden="true">
+          <div class="sheet-backdrop" id="settings-backdrop"></div>
+
+          <div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
+            <div class="sheet-grabber" aria-hidden="true"></div>
+
+            <!-- Κύρια Προβολή Ρυθμίσεων -->
+            <div class="settings-view is-active" id="settings-view-main">
+              <div class="sheet-header">
+                <h2 class="sheet-title" id="settings-title">Ρυθμίσεις</h2>
+                <button class="sheet-done-btn" id="btn-close-settings" type="button">Τέλος</button>
+              </div>
+
+              <div class="sheet-body">
+                <!-- Ομάδα 1: Πληροφορίες Χρήστη -->
+                <div class="settings-group">
+                  <h3 class="settings-group-label">Λογαριασμός</h3>
+                  <div class="settings-card">
+                    <button class="settings-action-row" id="btn-open-user-info" type="button">
+                      <span class="settings-row-stack">
+                        <strong>Προφίλ</strong>
+                        <small id="settings-user-preview">Άλεξ Παπαδόπουλος · Απλός Χρήστης</small>
+                      </span>
+                      <span class="settings-value">›</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="settings-group" id="settings-subscription-group">
+                  <h3 class="settings-group-label">Συνδρομή</h3>
+                  <div class="settings-card subscription-settings-card">
+                    <div class="settings-row subscription-status-row">
+                      <span class="settings-row-stack">
+                        <strong id="subscription-plan-name">Δωρεάν</strong>
+                        <small id="subscription-plan-detail">Φόρτωση πλάνου…</small>
+                      </span>
+                      <span class="subscription-status-pill" id="subscription-status-pill">Ενεργή</span>
+                    </div>
+                    <div class="subscription-actions" id="subscription-actions">
+                      <button class="settings-action-row" id="btn-subscription-upgrade" type="button">
+                        <span>Προνομιακός · 5 € / μήνα + ΦΠΑ</span><span class="settings-value">Επιλογή ›</span>
+                      </button>
+                      <button class="settings-action-row" id="btn-subscription-free" type="button" hidden>
+                        <span>Δωρεάν πλάνο</span><span class="settings-value">Επιλογή ›</span>
+                      </button>
+                      <button class="settings-action-row" id="btn-subscription-payment" type="button">
+                        <span>Στοιχεία πληρωμής</span><span class="settings-value">Άνοιγμα ›</span>
+                      </button>
+                    </div>
+                    <div class="subscription-checkout" id="subscription-checkout" hidden>
+                      <strong>Προνομιακός · 5 € / μήνα + ΦΠΑ</strong>
+                      <p>Τα στοιχεία κάρτας καταχωρίζονται μόνο σε ασφαλή σελίδα παρόχου και δεν αποθηκεύονται στο Verbloom. Η ασφαλής πληρωμή δεν είναι ενεργοποιημένη στο τοπικό πιλοτικό.</p>
+                      <button class="btn-secondary btn-full" id="btn-subscription-checkout" type="button" disabled>
+                        Συνέχεια στην πληρωμή
+                      </button>
+                      <button class="settings-action-row" id="btn-subscription-payment-close" type="button">Κλείσιμο</button>
+                    </div>
+                    <p class="subscription-feedback" id="subscription-feedback" role="status" aria-live="polite" hidden></p>
+                  </div>
+                </div>
+
+                <!-- Ομάδα 2: Προσβασιμότητα -->
+                <div class="settings-group">
+                  <h3 class="settings-group-label">Προσβασιμότητα</h3>
+                  <div class="settings-card">
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack">
+                        <strong>Φωνητική πλοήγηση</strong>
+                        <small>Μικρόφωνο εντολών · ζωντανή εκφώνηση iOS</small>
+                      </span>
+                      <input class="ios-switch" id="switch-blind-mode" type="checkbox" />
+                    </label>
+                    <button class="settings-action-row" id="btn-settings-read-screen" type="button" data-a11y-direct="true">
+                      <span>Εκφώνηση σύνοψης τρέχουσας οθόνης</span>
+                      <span class="settings-value">🔊</span>
+                    </button>
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack"><strong>Υψηλή αντίθεση</strong><small>Ενισχυμένα χρώματα και περιγράμματα</small></span>
+                      <input class="ios-switch" id="a11y-option-contrast" type="checkbox" />
+                    </label>
+                    <label class="settings-action-row settings-select-row" for="a11y-option-color-scheme">
+                      <span class="settings-row-stack"><strong>Παλέτα χρωμάτων</strong><small>Επιλογές για διαφορετικούς τύπους αχρωματοψίας</small></span>
+                      <select id="a11y-option-color-scheme" aria-label="Παλέτα χρωμάτων">
+                        <option value="standard">Κανονική</option><option value="protanopia">Πρωτανωπία</option><option value="deuteranopia">Δευτερανωπία</option><option value="tritanopia">Τριτανωπία</option><option value="grayscale">Ασπρόμαυρη</option>
+                      </select>
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack"><strong>Μεγαλύτερα χειριστήρια</strong><small>Μεγαλύτερη επιφάνεια και απόσταση στα κουμπιά</small></span>
+                      <input class="ios-switch" id="a11y-option-targets" type="checkbox" />
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack"><strong>Μεγαλύτερα γράμματα</strong><small>Ενισχυμένο μέγεθος κειμένου και διάστιχο</small></span>
+                      <input class="ios-switch" id="a11y-option-text" type="checkbox" />
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack"><strong>Μειωμένη κίνηση</strong><small>Περιορίζει τις μεταβάσεις και τα κινούμενα στοιχεία</small></span>
+                      <input class="ios-switch" id="a11y-option-motion" type="checkbox" />
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span class="settings-row-stack"><strong>Σύμβολα μαζί με χρώματα</strong><small>Εμφανίζει × στη μπίλια των ανενεργών διακοπτών</small></span>
+                      <input class="ios-switch" id="a11y-option-shapes" type="checkbox" />
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Ομάδα 3: Γλωσσική Εκπαίδευση -->
+                <div class="settings-group" id="settings-training-group">
+                  <h3 class="settings-group-label">Εκπαίδευση &amp; Γλώσσα</h3>
+                  <div class="settings-card">
+                    <div class="settings-action-row settings-static-row"><span>Γλώσσα εξάσκησης</span><span class="settings-value">Ελληνικά</span></div>
+                    <label class="settings-action-row settings-select-row" for="setting-challenge"><span>Επίπεδο πρόκλησης</span><select id="setting-challenge" data-training-setting="challenge" aria-label="Επίπεδο πρόκλησης"><option value="gentle">Ήπιο</option><option value="balanced">Ισορροπημένο</option><option value="advanced">Προχωρημένο</option></select></label>
+                    <button class="settings-action-row" type="button" data-training-setting="responseDetail" data-setting-label="Επίπεδο ανάλυσης συνομιλίας"><span>Επίπεδο ανάλυσης συνομιλίας</span><span class="settings-value" data-setting-value>Αυτόματο ›</span></button>
+                    <button class="settings-action-row" type="button" data-training-setting="dailyGoal" data-setting-label="Ημερήσιος στόχος"><span>Ημερήσιος στόχος</span><span class="settings-value" data-setting-value>10 λεπτά ›</span></button>
+                  </div>
+                </div>
+
+                <!-- Ομάδα 3: Εμπειρία Chatbot -->
+                <div class="settings-group">
+                  <h3 class="settings-group-label">Διεπαφή &amp; Ήχος</h3>
+                  <div class="settings-card">
+                    <label class="settings-row settings-toggle-row">
+                      <span>Φωνητική επαφή</span>
+                      <input class="ios-switch" id="setting-voice-enabled" type="checkbox" checked />
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span>Κουτάκια γρήγορης επιλογής</span>
+                      <input class="ios-switch" id="setting-quick-choices" type="checkbox" checked />
+                    </label>
+                    <label class="settings-row settings-toggle-row">
+                      <span>Ήχοι επιβράβευσης</span>
+                      <input class="ios-switch" id="setting-xp-sounds" type="checkbox" />
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Ομάδα 4: Πλοήγηση GUI -->
+                <div class="settings-group" id="settings-user-nav">
+                  <h3 class="settings-group-label">Οθόνες &amp; Έξοδος</h3>
+                  <div class="settings-card">
+                    <button class="settings-action-row" id="btn-settings-hub" type="button">
+                      <span>Παιχνίδια</span>
+                      <span class="settings-value">Άνοιγμα ›</span>
+                    </button>
+                    <button class="settings-action-row" id="btn-settings-quiz" type="button">
+                      <span>Προβολή αξιολόγησης σε πλήρη οθόνη</span>
+                      <span class="settings-value">Άνοιγμα ›</span>
+                    </button>
+                    <button class="settings-action-row is-destructive" id="btn-settings-logout" type="button">
+                      <span>Αλλαγή Λογαριασμού / Έξοδος</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="settings-group" id="settings-professional-nav" hidden>
+                  <h3 class="settings-group-label">Επαγγελματικές οθόνες</h3>
+                  <div class="settings-card">
+                    <button class="settings-action-row" id="btn-settings-dashboard" type="button">
+                      <span>Πίνακας επαγγελματία</span>
+                      <span class="settings-value">Άνοιγμα ›</span>
+                    </button>
+                    <button class="settings-action-row is-destructive" id="btn-settings-logout-professional" type="button">
+                      <span>Αλλαγή Λογαριασμού / Έξοδος</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Υπο-σελίδα: Πληροφορίες Χρήστη -->
+            <div class="settings-view" id="settings-view-profile" aria-hidden="true">
+              <div class="sheet-header">
+                <button class="sheet-back-btn" id="btn-back-to-settings" type="button">‹ Πίσω</button>
+                <h2 class="sheet-title sheet-title-sm">Προφίλ</h2>
+                <button class="sheet-done-btn" id="btn-close-settings-profile" type="button">Τέλος</button>
+              </div>
+
+              <div class="sheet-body">
+                <div class="profile-hero-card">
+                  <div class="profile-avatar-lg" id="profile-avatar-initials">ΑΠ</div>
+                  <h3 class="profile-fullname" id="profile-fullname">Άλεξ Παπαδόπουλος</h3>
+                  <span class="profile-role-pill" id="profile-role-pill">Απλός Χρήστης</span>
+                </div>
+
+                <div class="settings-group">
+                  <h3 class="settings-group-label">Στοιχεία Λογαριασμού</h3>
+                  <div class="settings-card">
+                    <div class="settings-row">
+                      <span>Τοπικό αναγνωριστικό</span>
+                      <span class="settings-value" id="profile-email">—</span>
+                    </div>
+                    <div class="settings-row">
+                      <span>Τύπος λογαριασμού</span>
+                      <span class="settings-value" id="profile-role-text">Απλός Χρήστης</span>
+                    </div>
+                    <div class="settings-row">
+                      <span>Συνδρομή</span>
+                      <span class="settings-value" id="profile-subscription">Δωρεάν</span>
+                    </div>
+                    <div class="settings-row">
+                      <span>Σύνδεση μέσω</span>
+                      <span class="settings-value">Τοπικός λογαριασμός</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group" id="profile-progress-group">
+                  <h3 class="settings-group-label">Η Πρόοδός μου</h3>
+                  <div class="settings-card">
+                    <div class="settings-row">
+                      <span>Επίπεδο</span>
+                      <span class="settings-value" id="profile-level-xp">Επίπεδο 1 · 0 πόντοι</span>
+                    </div>
+                    <div class="settings-row">
+                      <span>Ενεργό σερί</span>
+                      <span class="settings-value" id="profile-streak">0 ημέρες</span>
+                    </div>
+                    <div class="settings-row">
+                      <span>Μέλος από</span>
+                      <span class="settings-value" id="profile-member-since"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="overlay-layer game-rules-overlay" id="overlay-game-rules" aria-hidden="true" inert>
+          <div class="game-rules-backdrop" aria-hidden="true"></div>
+          <div class="game-rules-dialog" role="dialog" aria-modal="true" aria-labelledby="game-rules-title" aria-describedby="game-rules-intro" tabindex="-1">
+            <h2 id="game-rules-title">Κανόνες παιχνιδιού</h2>
+            <p id="game-rules-intro"></p>
+            <ol id="game-rules-list"></ol>
+            <div class="game-rules-actions">
+              <button type="button" id="btn-game-rules-back">Πίσω</button>
+              <button type="button" id="btn-game-rules-start">Κατάλαβα, ξεκινάμε</button>
+            </div>
+          </div>
+        </section>
+      </main><!-- /.screen-viewport -->
+
+      <!-- Εσωτερική πλοήγηση χρήστη -->
+      <nav class="user-tabbar" id="user-tabbar" aria-label="Κύρια πλοήγηση" hidden>
+        <button class="user-tab-btn is-active" type="button" data-user-tab="hub" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="2"/>
+          </svg>
+          <span>Παιχνίδια</span>
+        </button>
+
+        <button class="user-tab-btn" type="button" data-user-tab="chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Συνομιλία</span>
+        </button>
+
+        <button class="user-tab-btn" type="button" data-user-tab="profile" aria-label="Προφίλ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 21a7 7 0 0 1 14 0"/>
+          </svg>
+          <span>Προφίλ</span>
+        </button>
+      </nav>
+
+      <!-- iOS Home Indicator -->
+      <div class="ios-home-indicator" aria-hidden="true"><span></span></div>
+
+    </div><!-- /.phone-shell -->
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+

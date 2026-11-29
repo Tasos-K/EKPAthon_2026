@@ -1,0 +1,44 @@
+[
+  {
+    "item_id": "krevati",
+    "method_name": "CueingHierarchy",
+    "target_word": "κρεβάτι",
+    "response_text": "Καυλι",
+    "is_correct": false,
+    "accuracy_score": 0.2,
+    "reaction_time_sec": 11.75,
+    "cues_used": 1,
+    "error_category": "block",
+    "clinical_note": "Fallback κλείσιμο (το Ollama δεν ήταν διαθέσιμο).",
+    "patient_feedback": "Η λέξη είναι «κρεβάτι». Πάμε στην επόμενη.",
+    "timestamp": "2026-11-28T20:36:18.365847"
+  },
+  {
+    "item_id": "roloi",
+    "method_name": "CueingHierarchy",
+    "target_word": "ρολόι",
+    "response_text": "Αρχίδια",
+    "is_correct": false,
+    "accuracy_score": 0.2,
+    "reaction_time_sec": 66.65,
+    "cues_used": 1,
+    "error_category": "block",
+    "clinical_note": "Fallback κλείσιμο (το Ollama δεν ήταν διαθέσιμο).",
+    "patient_feedback": "Η λέξη είναι «ρολόι». Πάμε στην επόμενη.",
+    "timestamp": "2026-11-28T20:37:34.574317"
+  },
+  {
+    "item_id": "omprela",
+    "method_name": "CueingHierarchy",
+    "target_word": "ομπρέλα",
+    "response_text": "Ο",
+    "is_correct": false,
+    "accuracy_score": 0.2,
+    "reaction_time_sec": 2.95,
+    "cues_used": 1,
+    "error_category": "block",
+    "clinical_note": "Fallback κλείσιμο (το Ollama δεν ήταν διαθέσιμο).",
+    "patient_feedback": "Η λέξη είναι «ομπρέλα». Πάμε στην επόμενη.",
+    "timestamp": "2026-11-28T20:37:49.069832"
+  }
+]

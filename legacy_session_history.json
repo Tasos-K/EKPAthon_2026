@@ -1,0 +1,58 @@
+[
+  {
+    "item_id": "krevati",
+    "method_name": "CueingHierarchy",
+    "target_word": "κρεβάτι",
+    "response_text": "στο κρεβάτι",
+    "is_correct": true,
+    "accuracy_score": 1.0,
+    "reaction_time_sec": 33.28,
+    "cues_used": 0,
+    "error_category": "phonemic_paraphasia",
+    "clinical_note": "Εξαιρετική προσπάθεια! Έχεις εντοπίσει τη λέξη ‘κρεβάτι’. Είναι πολύ σωστό! Είσαι πολύ κοντά!",
+    "patient_feedback": "στο κρεβάτι",
+    "timestamp": "2026-11-28T19:30:03.290537"
+  },
+  {
+    "item_id": "roloi",
+    "method_name": "CueingHierarchy",
+    "target_word": "ρολόι",
+    "response_text": "ρολοι",
+    "is_correct": true,
+    "accuracy_score": 1.0,
+    "reaction_time_sec": 6.04,
+    "cues_used": 0,
+    "error_category": "phonemic_paraphasia",
+    "clinical_note": "Εξαιρετική! Βρήκες τη λέξη! Πολύ καλή δουλειά!",
+    "patient_feedback": "ρολοι",
+    "timestamp": "2026-11-28T19:30:21.762483"
+  },
+  {
+    "item_id": "omprela",
+    "method_name": "CueingHierarchy",
+    "target_word": "ομπρέλα",
+    "response_text": "κουζίνα",
+    "is_correct": false,
+    "accuracy_score": 0.0,
+    "reaction_time_sec": 5.65,
+    "cues_used": 0,
+    "error_category": "semantic_paraphasia",
+    "clinical_note": "Σημασιολογικό λάθος. Χρειάζεται Σημασιολογική Βοήθεια (SFA) για να ενεργοποιηθεί η σωστή έννοια. Προσπάθησα να δώσω φωνολογική βοήθεια (PCA) αλλά δεν ήταν αποτελεσματική.",
+    "patient_feedback": "Κουζίνα; Ωραία προσπάθεια! Ας σκεφτούμε λίγο πιο συγκεκριμένα. Μπορείς να μου πεις ποιος ήχος έχει η λέξη που ψάχνουμε; Ξεκινάει με τον ήχο 'Ο...' ή 'ΟΜ...';",
+    "timestamp": "2026-11-28T19:30:33.243165"
+  },
+  {
+    "item_id": "krevati",
+    "method_name": "CueingHierarchy",
+    "target_word": "κρεβάτι",
+    "response_text": "ομπρελα",
+    "is_correct": false,
+    "accuracy_score": 0.0,
+    "reaction_time_sec": 0.2,
+    "cues_used": 0,
+    "error_category": "phonemic_paraphasia",
+    "clinical_note": "Πολύ κοντά! Πάμε μαζί το ΚΡΕ-βάτι. Είναι το έπιπλο που χρησιμοποιούμε για να κοιμηθούμε, σωστά;",
+    "patient_feedback": "ομπρελα",
+    "timestamp": "2026-11-28T19:30:48.814444"
+  }
+]
